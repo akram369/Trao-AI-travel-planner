@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+:root {
+  /* Light mode defaults (when .dark class is absent) */
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #0f172a; /* slate-900 */
+  
+  --color-slate-950: #ffffff; /* backgrounds of cards, panels, inputs become white */
+  --color-slate-900: #f1f5f9; /* card grids become light slate-100 */
+  --color-slate-850: #cbd5e1; /* sub-borders */
+  --color-slate-800: #e2e8f0; /* borders become light slate-200 */
+  --color-slate-700: #cbd5e1;
+  --color-slate-650: #94a3b8;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569; /* text-slate-400 becomes slate-600 (muted text) */
+  --color-slate-300: #334155; /* text-slate-300 becomes slate-700 (primary body text) */
+  --color-slate-200: #1e293b; /* text-slate-200 becomes slate-800 */
+  --color-slate-100: #0f172a; /* text-slate-100/white becomes slate-900 (headings) */
+  --color-slate-50: #0f172a;
+}
+
+.dark {
+  /* Dark mode overrides (when .dark class is added to html element) */
+  --background: #030712; /* slate-950 */
+  --foreground: #f3f4f6; /* slate-100 */
+  
+  --color-slate-950: #030712;
+  --color-slate-900: #0f172a;
+  --color-slate-850: #1e293b;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-650: #475569;
+  --color-slate-660: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f8fafc;
+  --color-slate-50: #f8fafc;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar for premium aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1; /* light scrollbar thumb */
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #1f2937; /* dark scrollbar thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Print Media Overrides for Beautiful PDF Exports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+  }
+  
+  header,
+  footer,
+  button,
+  .no-print,
+  a[href="/dashboard"],
+  input,
+  select,
+  textarea,
+  .cursor-pointer {
+    display: none !important;
+  }
+  
+  .print-card {
+    border: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    margin-bottom: 1rem !important;
+    padding: 1rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .print-break {
+    page-break-before: always !important;
+  }
+}
